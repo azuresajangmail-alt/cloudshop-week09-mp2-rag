@@ -1,0 +1,13 @@
+CloudShop — Disaster Recovery and Data Validation
+
+## Recovery objectives
+CloudShop's training recovery plan sets an RTO (recovery time objective) of 60 minutes and an RPO (recovery point objective) of 15 minutes for checkout order data. RTO is the target time to restore service after a disruption. RPO is the maximum target age of data that may be lost, measured from the recovery point. These are training targets, not verified production guarantees.
+
+## Region failure procedure
+If the primary region becomes unavailable, the incident commander authorizes failover after assessing regional health, database replication lag, and recovery-site capacity. The operator records the last successfully replicated transaction time. Use the documented failover procedure; do not treat an unverified backup as a healthy recovery site.
+
+## Data validation after failover
+A successful failover requires more than a running application. Check recovery-site readiness, DNS or routing changes, payment dependency connectivity, and successful synthetic checkout transactions. Compare order counts and representative order IDs with the latest consistent backup or replica snapshot. Record any missing orders and estimate actual data loss against the 15-minute RPO target.
+
+## Completion and follow-up
+The incident commander approves return to normal traffic once data integrity and transaction tests pass. Document actual recovery duration against the 60-minute RTO target, actual data loss against the 15-minute RPO target, and required improvements. Preserve a redacted audit trail without customer payment details.

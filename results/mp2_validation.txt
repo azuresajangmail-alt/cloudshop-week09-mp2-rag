@@ -1,0 +1,43 @@
+
+  Validating 2 questions from predefined_questions.jsonl…
+
+  ✓ q1_checkout_503
+      Q: Checkout returns HTTP 503 after deployment, but the Pods say Running. Which Kubernetes checks come first?
+      Cited: 01_checkout_503_runbook.txt
+      Expected: 01_checkout_503_runbook.txt
+      Facts matched: 3/3
+      Latency: 6419ms
+
+  ✓ q2_rollback_rule
+      Q: When must CloudShop stop a checkout canary, and how should a failed release be rolled back and verified?
+      Cited: 02_deployment_rollback.txt
+      Expected: 02_deployment_rollback.txt
+      Facts matched: 4/4
+      Latency: 3446ms
+
+  Source-match: 2/2
+
+  Validating 3 questions from learner_questions.jsonl…
+
+  ✓ q3_secret_leak
+      Q: If I find a CloudShop API token exposed in the application logs, what should the devops team do to secure the system and investigate the incident safely?
+      Cited: 03_secret_exposure.txt
+      Expected: 03_secret_exposure.txt
+      Facts matched: 3/4
+      Latency: 4212ms
+
+  ✓ q4_incident_comms
+      Q: Suppose CloudShop checkout starts showing too many server errors. When will the monitoring alert trigger, who should respond first, and how often should incident updates should be shared?
+      Cited: 04_observability_oncall.txt
+      Expected: 04_observability_oncall.txt
+      Facts matched: 4/4
+      Latency: 3302ms
+
+  ✓ q5_dr_multihop
+      Q: If CloudShop's main region goes down and we move to a recovery region, what do RTO and RPO mean, and how can we confirm that checkout and customer orders have recovered correctly without loosing the data ?
+      Cited: 05_disaster_recovery.txt
+      Expected: 05_disaster_recovery.txt
+      Facts matched: 2/4
+      Latency: 4477ms
+
+  Source-match: 3/3

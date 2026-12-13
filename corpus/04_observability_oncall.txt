@@ -1,0 +1,13 @@
+CloudShop — Monitoring and On-Call Handbook
+
+## Alert rules
+The checkout error-rate warning fires when HTTP 5xx errors remain above 2 percent of requests for five consecutive minutes. A latency warning fires when checkout p95 latency is above 800 milliseconds for 10 minutes. Alerts use the production checkout service label to avoid confusing staging traffic with customer traffic.
+
+## Ownership
+The primary platform on-call engineer acknowledges the alert, opens an incident ticket, and checks correlated signals such as readiness failures, Service endpoints, deployment changes, and dependency health. The incident commander coordinates actions among the platform, checkout and payment teams. The communications owner posts a status update every 15 minutes during an active customer-impacting checkout incident.
+
+## Useful evidence
+Dashboards show request volume, 5xx ratio, p95 latency, healthy targets and restart count. Logs may contain customer information or API tokens; redact them before sharing. A warning does not prove the root cause. Compare measurements against the same time range before and after deployment.
+
+## Closeout
+The incident can close when synthetic checkout tests succeed, error rates have recovered, the service is stable, and the incident commander approves closure. Record the timeline, likely root cause and follow-up actions in the post-incident review.

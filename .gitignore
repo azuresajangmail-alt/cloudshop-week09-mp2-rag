@@ -1,0 +1,7 @@
+.env
+qdrant_data/
+results/
+__pycache__/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/

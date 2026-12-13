@@ -1,0 +1,13 @@
+CloudShop — Checkout HTTP 503 Runbook
+
+## Symptoms
+After a CloudShop checkout release, customers may receive HTTP 503 while Kubernetes Pods still show Running. Running means a Pod process is running; it does not prove that the application is ready to receive traffic. The incident owner should record the time the errors began, affected environment, namespace, and deployment revision.
+
+## First investigation
+Check the checkout readiness probe, including its endpoint and recent failures. Check whether the Kubernetes Service selector matches the intended checkout Pods, and whether EndpointSlices contain healthy, ready endpoints. Inspect ingress or load-balancer target health and relevant HTTP status metrics. A Service with zero ready endpoints can produce 503 errors even when Pods are Running. Do not assume the load balancer is the cause without evidence.
+
+## Application and dependency checks
+Inspect current and previous application logs for startup errors. Compare image digest and environment configuration with the last known-good deployment. Check checkout's database and payment-service connectivity using approved health checks. Avoid changing production configuration during diagnosis unless the incident commander approves the action.
+
+## Evidence to record
+Attach the incident ID, the Service and EndpointSlice status, readiness results, deployment revision, timestamps, and sanitized application log excerpts to the incident ticket. Do not paste credentials, tokens, or customer data into the ticket. Escalate to the on-call platform engineer when no ready endpoints are available.

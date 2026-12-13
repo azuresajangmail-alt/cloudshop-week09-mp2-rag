@@ -1,0 +1,13 @@
+CloudShop — Deployment and Rollback Procedure
+
+## Release rollout
+Every CloudShop release uses a versioned container image digest and a reviewed deployment change. The release operator starts with a 10-percent canary for 10 minutes, compares HTTP 5xx error rates and p95 checkout latency against the previous version, and then decides whether to continue. Promotion requires healthy readiness probes and stable Service endpoints.
+
+## Automatic stop condition
+Stop the rollout if the checkout HTTP 5xx rate stays above 2 percent for five consecutive minutes. A missing readiness endpoint or repeated failed health checks also blocks promotion. The deployer records the alert window and links to the deployment revision.
+
+## Rollback rule
+If a rollout fails its checks, restore the previous known-good container image digest through the approved deployment workflow. Do not improvise a replacement image tag. After rollback, verify that readiness probes are passing, the Service has ready endpoints, checkout synthetic transactions succeed, and the 5xx rate returns below the alert threshold.
+
+## Audit trail
+The release record includes the old and new image digests, the rollback start and finish times, approver, dashboard evidence, and incident reference. If a security incident is also active, coordinate with security before reintroducing any compromised credential.
